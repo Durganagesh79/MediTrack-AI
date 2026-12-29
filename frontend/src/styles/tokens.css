@@ -1,0 +1,148 @@
+:root {
+  /* Core Palette (Light Mode Default) */
+  --color-navy: #102A43;
+  --color-navy-surface: #102A43;
+  --color-heading: #102A43;
+  --color-midnight: #0B1728;
+  --color-primary: #0D9488;
+  --color-primary-dark: #0F766E;
+  --color-primary-hover: #115E59;
+  --color-emerald: #10B981;
+  --color-mint: #E8F7F3;
+  --color-mint-border: #BCE6DA;
+
+  /* Neutrals & Surfaces */
+  --color-background: #F6F8FB;
+  --color-surface: #FFFFFF;
+  --color-surface-subtle: #F8FAFC;
+  --color-surface-muted: #F1F5F9;
+
+  /* Typography & Borders */
+  --color-text: #172B4D;
+  --color-text-secondary: #64748B;
+  --color-muted: #526077;
+  --color-border: #E5EAF0;
+  --color-border-strong: #CBD5E1;
+  --color-control-border: #7B8CA1;
+
+  /* Semantic Status */
+  --color-success: #16A34A;
+  --color-success-text: #166534;
+  --color-success-bg: #ECFDF5;
+  --color-success-border: #A7F3D0;
+
+  --color-warning: #D97706;
+  --color-warning-text: #92400E;
+  --color-warning-bg: #FFFBEB;
+  --color-warning-border: #FDE68A;
+
+  --color-danger: #DC5252;
+  --color-danger-text: #B42318;
+  --color-danger-bg: #FEF2F2;
+  --color-danger-border: #FECACA;
+
+  --color-info: #3182CE;
+  --color-info-text: #1E5A8A;
+  --color-info-bg: #EFF6FF;
+  --color-info-border: #BFDBFE;
+
+  /* Type Scale (rem) */
+  --text-xs: 0.75rem;    /* 12px */
+  --text-sm: 0.875rem;   /* 14px */
+  --text-base: 1rem;     /* 16px */
+  --text-lg: 1.125rem;   /* 18px */
+  --text-xl: 1.25rem;    /* 20px */
+  --text-2xl: 1.5rem;    /* 24px */
+  --text-3xl: 1.875rem;  /* 30px */
+  --text-4xl: 2.25rem;   /* 36px */
+
+  /* Spacing Scale */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+
+  /* Radii */
+  --radius-sm: 8px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 16px;
+  --radius-pill: 9999px;
+
+  /* Shadows */
+  --shadow-resting: 0 1px 2px rgba(16, 42, 67, 0.04), 0 1px 3px rgba(16, 42, 67, 0.03);
+  --shadow-raised: 0 6px 16px rgba(16, 42, 67, 0.07), 0 2px 4px rgba(16, 42, 67, 0.04);
+  --shadow-overlay: 0 14px 34px rgba(16, 42, 67, 0.12), 0 4px 10px rgba(16, 42, 67, 0.05);
+  --shadow-xs: var(--shadow-resting);
+  --shadow-sm: var(--shadow-resting);
+  --shadow-md: var(--shadow-raised);
+  --shadow-popover: var(--shadow-overlay);
+
+  /* Controls & Layout */
+  --control-compact: 36px;
+  --control-default: 44px;
+  --control-auth: 48px;
+  --sidebar-width: 260px;
+  --sidebar-collapsed-width: 72px;
+  --header-height: 64px;
+  --content-max-width: 1280px;
+  --form-max-width: 720px;
+
+  /* Transitions */
+  --transition-fast: 150ms ease-out;
+  --transition-base: 220ms ease-out;
+}
+
+/* Dark Mode Palette */
+:root[data-theme="dark"] {
+  --color-navy: #E2E8F0;
+  --color-navy-surface: #1E3A5F;
+  --color-heading: #F1F5F9;
+  --color-midnight: #09111E;
+  --color-primary: #14B8A6;
+  --color-primary-dark: #0F766E;
+  --color-primary-hover: #0D9488;
+  --color-emerald: #34D399;
+  --color-mint: rgba(20, 184, 166, 0.14);
+  --color-mint-border: rgba(20, 184, 166, 0.34);
+
+  --color-background: #0B1320;
+  --color-surface: #111B2E;
+  --color-surface-subtle: #162338;
+  --color-surface-muted: #1D2C44;
+
+  --color-text: #E2E8F0;
+  --color-text-secondary: #CBD5E1;
+  --color-muted: #94A3B8;
+  --color-border: #23334B;
+  --color-border-strong: #324766;
+  --color-control-border: #475E7E;
+
+  --color-success: #4ADE80;
+  --color-success-text: #86EFAC;
+  --color-success-bg: rgba(22, 163, 74, 0.15);
+  --color-success-border: rgba(74, 222, 128, 0.32);
+
+  --color-warning: #FBBF24;
+  --color-warning-text: #FDE68A;
+  --color-warning-bg: rgba(217, 119, 6, 0.15);
+  --color-warning-border: rgba(251, 191, 36, 0.32);
+
+  --color-danger: #F87171;
+  --color-danger-text: #FCA5A5;
+  --color-danger-bg: rgba(220, 82, 82, 0.15);
+  --color-danger-border: rgba(248, 113, 113, 0.32);
+
+  --color-info: #60A5FA;
+  --color-info-text: #BFDBFE;
+  --color-info-bg: rgba(49, 130, 206, 0.16);
+  --color-info-border: rgba(96, 165, 250, 0.34);
+
+  --shadow-resting: 0 1px 2px rgba(0, 0, 0, 0.25), 0 1px 3px rgba(0, 0, 0, 0.2);
+  --shadow-raised: 0 8px 20px rgba(0, 0, 0, 0.35), 0 2px 6px rgba(0, 0, 0, 0.25);
+  --shadow-overlay: 0 16px 40px rgba(0, 0, 0, 0.5), 0 4px 12px rgba(0, 0, 0, 0.35);
+}

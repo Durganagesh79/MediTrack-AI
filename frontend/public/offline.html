@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MediTrack AI — Offline</title>
+    <style>
+      body { font-family: system-ui, -apple-system, sans-serif; background: #F8FAFC; color: #0F2942; display: flex; align-items: center; justify-content: center; min-height: 100vh; margin: 0; padding: 24px; }
+      .card { background: #fff; border: 1px solid #E2E8F0; border-radius: 16px; max-width: 440px; padding: 32px; text-align: center; box-shadow: 0 4px 24px rgba(15,41,66,0.06); }
+      h1 { margin: 0 0 12px; font-size: 22px; }
+      p { color: #475569; line-height: 1.5; font-size: 15px; }
+      button { margin-top: 18px; background: #0D9488; color: #fff; border: none; padding: 10px 20px; border-radius: 10px; font-weight: 600; cursor: pointer; }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <h1>You are currently offline</h1>
+      <p>MediTrack AI protects sensitive medical records by not caching patient health data offline. Reconnect to the internet to sync your medication schedule and dose history.</p>
+      <button onclick="window.location.reload()">Retry Connection</button>
+    </div>
+  </body>
+</html>

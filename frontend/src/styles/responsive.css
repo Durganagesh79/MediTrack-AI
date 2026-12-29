@@ -1,0 +1,45 @@
+/* Tablet & Small Desktop (<= 1024px) */
+@media (max-width: 1024px) {
+  .app-content {
+    padding: var(--space-4) var(--space-4) 88px;
+  }
+  .app-header {
+    height: 60px;
+  }
+}
+
+/* Mobile & Phablet (<= 768px): 44px touch targets & 16px input font size */
+@media (max-width: 768px) {
+  .mt-input,
+  input.mt-input,
+  select.mt-input,
+  textarea.mt-input {
+    font-size: var(--text-base);
+    min-height: var(--control-default);
+  }
+
+  .mt-btn,
+  .mt-segmented-btn {
+    min-height: var(--control-default);
+  }
+
+  .mt-card {
+    padding: var(--space-4);
+  }
+}
+
+/* Narrow Mobile (<= 640px & <= 430px) */
+@media (max-width: 640px) {
+  .app-content {
+    padding: var(--space-3) var(--space-3) 84px;
+  }
+
+  .mt-command-surface {
+    padding: var(--space-4);
+  }
+
+  .mt-table thead th,
+  .mt-table tbody td {
+    padding: 10px 12px;
+  }
+}

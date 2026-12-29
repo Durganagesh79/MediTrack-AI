@@ -1,0 +1,298 @@
+/* Surfaces & Cards */
+.mt-card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-resting);
+  padding: var(--space-5);
+  min-width: 0;
+  transition: box-shadow var(--transition-base), transform var(--transition-base), border-color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.mt-card-interactive:hover {
+  box-shadow: var(--shadow-raised);
+  border-color: var(--color-border-strong);
+  transform: translateY(-1px);
+}
+
+.mt-command-surface {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-left: 4px solid var(--color-primary-dark);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-resting);
+  padding: var(--space-5);
+}
+
+.mt-auth-hero {
+  position: relative;
+  background-color: #102A43;
+  color: #ffffff;
+  overflow: hidden;
+}
+
+.mt-auth-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 88% 14%, rgba(13, 148, 136, 0.22) 0%, transparent 52%);
+  pointer-events: none;
+}
+
+.mt-auth-hero > * {
+  position: relative;
+  z-index: 1;
+}
+
+.mt-ai-panel {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-mint-border);
+  border-top: 3px solid var(--color-primary);
+  box-shadow: var(--shadow-resting);
+}
+
+.mt-popover {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-overlay);
+}
+
+/* Sidebar Navigation */
+.mt-nav-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 40px;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: #CBD5E1;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+  text-decoration: none;
+}
+
+.mt-nav-item:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+  color: #FFFFFF;
+}
+
+.mt-nav-item:focus-visible {
+  outline: 2px solid var(--color-emerald);
+  outline-offset: 2px;
+}
+
+.mt-nav-item.is-active {
+  background-color: rgba(13, 148, 136, 0.22);
+  color: #FFFFFF;
+  font-weight: 600;
+}
+
+.mt-nav-item.is-active::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 8px;
+  bottom: 8px;
+  width: 3px;
+  border-radius: 0 4px 4px 0;
+  background-color: var(--color-emerald);
+}
+
+/* Buttons */
+.mt-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  line-height: 1;
+  transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast), transform var(--transition-fast), box-shadow var(--transition-fast);
+  cursor: pointer;
+  user-select: none;
+  white-space: nowrap;
+}
+
+.mt-btn:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.mt-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* Form Controls */
+.mt-input {
+  width: 100%;
+  min-height: var(--control-default);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-control-border);
+  border-radius: var(--radius-md);
+  padding: 10px 12px;
+  font-size: var(--text-sm);
+  color: var(--color-text);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast), background-color var(--transition-fast);
+}
+
+.mt-input::placeholder {
+  color: var(--color-text-secondary);
+}
+
+.mt-input:hover:not(:disabled) {
+  border-color: var(--color-primary);
+}
+
+.mt-input:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.2);
+}
+
+.mt-input:disabled {
+  background-color: var(--color-surface-muted);
+  border-color: var(--color-border);
+  color: var(--color-muted);
+  cursor: not-allowed;
+}
+
+.mt-input:invalid:not(:placeholder-shown) {
+  border-color: var(--color-danger);
+}
+
+select.mt-input {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23526077' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  padding-right: 36px;
+}
+
+:root[data-theme="dark"] select.mt-input {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2394A3B8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+}
+
+.mt-auth-hero ~ div .mt-input {
+  min-height: var(--control-auth);
+}
+
+/* Segmented Tabs */
+.mt-segmented {
+  display: inline-flex;
+  align-items: center;
+  background-color: var(--color-surface-muted);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 3px;
+  gap: 2px;
+}
+
+.mt-segmented-btn {
+  min-height: 30px;
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--color-muted);
+  transition: background-color var(--transition-fast), color var(--transition-fast), box-shadow var(--transition-fast);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.mt-segmented-btn:hover:not(.is-active):not(.is-active-navy) {
+  color: var(--color-heading);
+}
+
+.mt-segmented-btn.is-active {
+  background-color: var(--color-surface);
+  color: var(--color-heading);
+  box-shadow: var(--shadow-resting);
+}
+
+.mt-segmented-btn.is-active-navy {
+  background-color: var(--color-navy-surface);
+  color: #FFFFFF;
+  box-shadow: var(--shadow-resting);
+}
+
+/* Unified Clinical Tables */
+.mt-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface);
+}
+
+.mt-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: var(--text-sm);
+}
+
+.mt-table thead th {
+  background-color: var(--color-surface-subtle);
+  border-bottom: 1px solid var(--color-border);
+  padding: 12px 16px;
+  font-size: var(--text-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--color-muted);
+  white-space: nowrap;
+}
+
+.mt-table tbody td {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--color-surface-muted);
+  color: var(--color-text);
+  vertical-align: middle;
+}
+
+.mt-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.mt-table tbody tr:hover {
+  background-color: var(--color-surface-subtle);
+}
+
+/* Dark Mode Compatibility for Nested Surfaces & Text */
+:root[data-theme="dark"] .bg-white,
+:root[data-theme="dark"] .bg-white\/95 {
+  background-color: var(--color-surface) !important; /* Ensures nested white cards adapt in dark mode */
+}
+
+:root[data-theme="dark"] .mt-skeleton {
+  background: linear-gradient(90deg, #162338 25%, #1E2F4A 50%, #162338 75%);
+  background-size: 200% 100%;
+}
+
+/* Recharts SVG Styling via CSS */
+.recharts-wrapper {
+  max-width: 100%;
+}
+
+.recharts-cartesian-grid line {
+  stroke: var(--color-border);
+}
+
+.recharts-cartesian-axis-tick-value {
+  fill: var(--color-muted);
+  font-family: var(--font-sans, 'Inter', sans-serif);
+  font-size: 11px;
+}
+
+.recharts-default-tooltip {
+  background-color: var(--color-surface) !important;
+  border: 1px solid var(--color-border) !important;
+  border-radius: var(--radius-md) !important;
+  box-shadow: var(--shadow-overlay) !important;
+  padding: 10px 12px !important;
+  font-size: var(--text-xs) !important;
+  color: var(--color-text) !important;
+}
