@@ -1,19 +1,24 @@
-FROM python:3.11-slim
+FROM python:3.12-slim
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
-    PYTHONUNBUFFERED=1
+    PYTHONUNBUFFERED=1 \
+    PIP_NO_CACHE_DIR=1 \
+    TESSERACT_CMD=tesseract
 
 WORKDIR /app
 
-# Install Tesseract OCR and runtime libraries needed by Pillow / pdfplumber / pypdfium2
-RUN apt-get update \
-    && apt-get install -y --no-install-recommends tesseract-ocr libglib2.0-0 \
+# Install Tesseract OCR for prescription image and scanned PDF extraction
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    tesseract-ocr \
+    tesseract-ocr-eng \
     && rm -rf /var/lib/apt/lists/*
 
 COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
+RUN pip install --upgrade pip && pip install -r requirements.txt
 
-COPY . .
+COPY app ./app
+
+RUN mkdir -p /app/uploads/prescriptions
 
 EXPOSE 8000
 
