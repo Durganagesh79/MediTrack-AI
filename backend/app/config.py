@@ -7,6 +7,29 @@ load_dotenv(BASE_DIR / ".env")
 load_dotenv(BASE_DIR.parent / ".env")
 
 
+def _normalize_database_url(raw_url: str) -> str:
+    url = (raw_url or "").strip()
+    if not url:
+        return f"sqlite:///{(BASE_DIR / 'meditrack.db').as_posix()}"
+    if url.startswith("postgres://"):
+        return "postgresql+psycopg2://" + url[len("postgres://") :]
+    if url.startswith("postgresql://"):
+        return "postgresql+psycopg2://" + url[len("postgresql://") :]
+    return url
+
+
+def _build_cors_origins() -> list[str]:
+    raw_origins = os.getenv(
+        "CORS_ORIGINS",
+        "http://localhost:5173,http://127.0.0.1:5173,http://localhost:4173",
+    )
+    origins = [o.strip().rstrip("/") for o in raw_origins.split(",") if o.strip()]
+    frontend_origin = os.getenv("FRONTEND_ORIGIN", "").strip().rstrip("/")
+    if frontend_origin and frontend_origin not in origins:
+        origins.append(frontend_origin)
+    return origins
+
+
 class Settings:
     APP_NAME: str = "MediTrack AI"
     APP_VERSION: str = "1.0.0"
@@ -18,21 +41,8 @@ class Settings:
     )
     ACCESS_TOKEN_EXPIRE_MINUTES: int = int(os.getenv("ACCESS_TOKEN_EXPIRE_MINUTES", "1440"))
 
-    _raw_db_url: str = os.getenv("DATABASE_URL", "").strip()
-    DATABASE_URL: str = (
-        _raw_db_url
-        if _raw_db_url
-        else f"sqlite:///{(BASE_DIR / 'meditrack.db').as_posix()}"
-    )
-
-    CORS_ORIGINS: list[str] = [
-        o.strip()
-        for o in os.getenv(
-            "CORS_ORIGINS",
-            "http://localhost:5173,http://127.0.0.1:5173,http://localhost:4173",
-        ).split(",")
-        if o.strip()
-    ]
+    DATABASE_URL: str = _normalize_database_url(os.getenv("DATABASE_URL", ""))
+    CORS_ORIGINS: list[str] = _build_cors_origins()
 
     SUPABASE_URL: str = os.getenv("SUPABASE_URL", "").strip()
     SUPABASE_ANON_KEY: str = os.getenv("SUPABASE_ANON_KEY", "").strip()
