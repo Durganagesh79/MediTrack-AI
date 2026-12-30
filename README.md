@@ -4,6 +4,14 @@
 
 MediTrack AI is an intelligent chronic-care medication adherence, predictive monitoring, and consent-based caregiver coordination platform built with React, Tailwind CSS, FastAPI, PostgreSQL/Supabase, Tesseract OCR, Scikit-learn, ReportLab, and bilingual English + Telugu voice accessibility.
 
+## Live Deployment
+- **Frontend Web App (Vercel):** https://meditrack-ai-psi.vercel.app
+- **Vercel Team Alias:** https://meditrack-ai-dn208780-8885.vercel.app
+- **Backend API (Render):** https://meditrack-ai-jgzb.onrender.com
+- **API Documentation (Swagger UI):** https://meditrack-ai-jgzb.onrender.com/docs
+
+> **Note:** The Render backend runs on the free tier and may take ~30–40 seconds to wake up on the first request after inactivity. Synthetic quick-demo login options (`Patient`, `Caregiver`, and `Admin`) are available directly on the login screen.
+
 ## Key Capabilities
 - **AI Prescription Scanner (OCR):** JPG, JPEG, PNG, and PDF upload with Tesseract OCR + `pdfplumber` extraction, SHA-256 duplicate prevention, confidence scoring, and mandatory patient review/confirmation before activation.
 - **Smart Scheduling & Dose Tracking:** Timezone-aware daily/weekly/monthly schedules with `PENDING`, `TAKEN`, `MISSED`, and `SKIPPED` tracking, duplicate-confirmation protection, and automatic grace-period classification.

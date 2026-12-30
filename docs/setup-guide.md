@@ -21,15 +21,21 @@ npm run dev
 
 ## 2. Production Deployment
 
-### Database (Supabase)
+### Live Deployed Endpoints
+- **Frontend (Vercel):** `https://meditrack-ai-psi.vercel.app` (alias: `https://meditrack-ai-dn208780-8885.vercel.app`)
+- **Backend API (Render):** `https://meditrack-ai-jgzb.onrender.com`
+- **Swagger UI:** `https://meditrack-ai-jgzb.onrender.com/docs`
+
+### Database (Supabase — Optional for Persistent Storage)
 1. Create a Supabase project.
 2. Execute `database/schema.sql` in the Supabase SQL Editor to create all tables, indexes, and Row Level Security (RLS) policies.
 3. Copy your Supabase Pooler Postgres `DATABASE_URL`, `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, and `SUPABASE_JWT_SECRET`.
+*(Without `DATABASE_URL`, the Render container runs ephemeral local SQLite `meditrack.db` seeded with synthetic demo accounts and the verified drug catalog.)*
 
-### Backend (Render)
-1. Connect your repository to Render using `render.yaml`.
-2. Set `DATABASE_URL`, `SECRET_KEY`, `CORS_ORIGINS` (your Vercel URL), and optionally `GEMINI_API_KEY` and `SMTP_*` environment variables.
+### Backend (Render Docker)
+1. Connect your repository to Render using `render.yaml` (`runtime: docker`, `rootDir: backend`, `dockerfilePath: ./Dockerfile`).
+2. Set `APP_ENV=production`, `AUTH_MODE=local`, and `SECRET_KEY` (and optionally `DATABASE_URL`, `CORS_ORIGINS`, `GEMINI_API_KEY`, and `SMTP_*`).
 
 ### Frontend (Vercel)
-1. Import the `frontend/` directory in Vercel (`frontend/vercel.json` handles SPA routing).
-2. Set `VITE_API_URL=https://<your-render-service>.onrender.com/api`.
+1. Import the `frontend/` directory in Vercel (`frontend/vercel.json` proxies `/api/:path*` to `https://meditrack-ai-jgzb.onrender.com/api/:path*` and handles SPA routing).
+2. Keep `VITE_API_URL=/api` so browser requests stay same-origin through Vercel's rewrite proxy without CORS issues.
