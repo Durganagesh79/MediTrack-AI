@@ -6,8 +6,29 @@ import { z } from 'zod';
 import { ArrowRight, HeartPulse, Moon, ShieldCheck, Sparkles, Sun, UserCheck } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useTheme } from '../context/ThemeContext';
-import { authApi } from '../services/api';
+import { authApi, healthApi } from '../services/api';
 import { Badge, Button, Card } from '../components/ui';
+
+const FALLBACK_DEMO_ACCOUNTS = [
+  {
+    role: 'patient',
+    label: 'Ramesh Kumar (Synthetic Demo Patient)',
+    email: 'patient.demo@meditrack.ai',
+    password: 'DemoPass@123',
+  },
+  {
+    role: 'caregiver',
+    label: 'Anitha Devi (Demo Caregiver)',
+    email: 'caregiver.demo@meditrack.ai',
+    password: 'DemoCare@123',
+  },
+  {
+    role: 'admin',
+    label: 'Dr. Kavitha Rao (Platform Admin)',
+    email: 'admin@meditrack.ai',
+    password: 'Admin@123',
+  },
+];
 
 const loginSchema = z.object({
   email: z.string().email('Enter a valid email address'),
@@ -30,7 +51,9 @@ export default function AuthPage() {
   const [mode, setMode] = useState('login');
   const [errorMsg, setErrorMsg] = useState('');
   const [busy, setBusy] = useState(false);
-  const [demoAccounts, setDemoAccounts] = useState([]);
+  const [activeDemoEmail, setActiveDemoEmail] = useState('');
+  const [serverWaking, setServerWaking] = useState(false);
+  const [demoAccounts, setDemoAccounts] = useState(FALLBACK_DEMO_ACCOUNTS);
 
   useEffect(() => {
     if (user) {
@@ -39,10 +62,36 @@ export default function AuthPage() {
   }, [user, navigate]);
 
   useEffect(() => {
+    let cancelled = false;
+    const wakeTimer = setTimeout(() => {
+      if (!cancelled) setServerWaking(true);
+    }, 1500);
+
+    healthApi
+      .check()
+      .then(() => {
+        if (!cancelled) setServerWaking(false);
+      })
+      .catch(() => {
+        if (!cancelled) setServerWaking(false);
+      })
+      .finally(() => clearTimeout(wakeTimer));
+
     authApi
       .demoAccounts()
-      .then((res) => setDemoAccounts(res.data.accounts || []))
-      .catch(() => {});
+      .then((res) => {
+        if (!cancelled && Array.isArray(res.data?.accounts) && res.data.accounts.length > 0) {
+          setDemoAccounts(res.data.accounts);
+        }
+      })
+      .catch(() => {
+        // Keep immediate fallback demo accounts visible even during cold starts
+      });
+
+    return () => {
+      cancelled = true;
+      clearTimeout(wakeTimer);
+    };
   }, []);
 
   const loginForm = useForm({ resolver: zodResolver(loginSchema), defaultValues: { email: '', password: '' } });
@@ -86,13 +135,18 @@ export default function AuthPage() {
   const handleDemoLogin = async (acct) => {
     setErrorMsg('');
     setBusy(true);
+    setActiveDemoEmail(acct.email);
     try {
       const u = await login(acct.email, acct.password);
       redirectByRole(u);
     } catch (err) {
-      setErrorMsg(err.response?.data?.detail || 'Demo sign-in failed.');
+      setErrorMsg(
+        err.response?.data?.detail ||
+          'Backend is still waking up or unreachable. Please click again in a few seconds.'
+      );
     } finally {
       setBusy(false);
+      setActiveDemoEmail('');
     }
   };
 
@@ -284,28 +338,41 @@ export default function AuthPage() {
 
           {demoAccounts.length > 0 && (
             <Card padding="p-4" className="space-y-2.5">
-              <div className="flex items-center gap-2 text-xs font-bold text-[var(--color-heading)]">
-                <UserCheck className="w-4 h-4 text-[var(--color-primary)]" />
-                <span>Synthetic Demo Showcase (Isolated Dataset)</span>
+              <div className="flex items-center justify-between gap-2">
+                <div className="flex items-center gap-2 text-xs font-bold text-[var(--color-heading)]">
+                  <UserCheck className="w-4 h-4 text-[var(--color-primary)]" />
+                  <span>Quick Demo Login (Click to Open)</span>
+                </div>
+                {serverWaking && (
+                  <span className="text-[11px] font-medium text-[var(--color-primary)]">
+                    Waking server...
+                  </span>
+                )}
               </div>
               <div className="grid gap-2">
-                {demoAccounts.map((acct) => (
-                  <button
-                    key={acct.email}
-                    type="button"
-                    disabled={busy}
-                    onClick={() => handleDemoLogin(acct)}
-                    className="flex items-center justify-between px-3.5 py-2.5 rounded-[var(--radius-md)] border border-[var(--color-border)] bg-[var(--color-surface-subtle)] hover:border-[var(--color-primary)] hover:bg-[var(--color-mint)] text-left transition"
-                  >
-                    <div className="min-w-0">
-                      <div className="text-xs font-semibold text-[var(--color-heading)] truncate">{acct.label}</div>
-                      <div className="meta-label truncate">{acct.email}</div>
-                    </div>
-                    <Badge tone="mint" showIcon={false} className="capitalize shrink-0">
-                      {acct.role}
-                    </Badge>
-                  </button>
-                ))}
+                {demoAccounts.map((acct) => {
+                  const isSigningThis = busy && activeDemoEmail === acct.email;
+                  return (
+                    <button
+                      key={acct.email}
+                      type="button"
+                      disabled={busy}
+                      onClick={() => handleDemoLogin(acct)}
+                      className="flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-[var(--radius-md)] border border-[var(--color-border)] bg-[var(--color-surface-subtle)] hover:border-[var(--color-primary)] hover:bg-[var(--color-mint)] text-left transition disabled:opacity-60 cursor-pointer"
+                    >
+                      <div className="min-w-0">
+                        <div className="text-xs font-semibold text-[var(--color-heading)] truncate">{acct.label}</div>
+                        <div className="meta-label truncate">{acct.email}</div>
+                      </div>
+                      <div className="flex items-center gap-2 shrink-0">
+                        <Badge tone="mint" showIcon={false} className="capitalize">
+                          {isSigningThis ? 'Signing in...' : acct.role}
+                        </Badge>
+                        <ArrowRight className="w-3.5 h-3.5 text-[var(--color-muted)]" />
+                      </div>
+                    </button>
+                  );
+                })}
               </div>
             </Card>
           )}

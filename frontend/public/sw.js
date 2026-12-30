@@ -1,6 +1,6 @@
 // MediTrack AI Service Worker
 // Caches ONLY non-sensitive static shell assets. Never caches /api/* medical data.
-const CACHE_NAME = 'meditrack-static-v1';
+const CACHE_NAME = 'meditrack-static-v2';
 const STATIC_ASSETS = ['/', '/offline.html', '/manifest.webmanifest', '/icons/meditrack-icon.svg'];
 
 self.addEventListener('install', (event) => {

@@ -15,9 +15,36 @@ api.interceptors.request.use((config) => {
   return config;
 });
 
+const RETRYABLE_STATUSES = new Set([502, 503, 504]);
+
+function isColdStartRetryable(err) {
+  const cfg = err?.config;
+  if (!cfg) return false;
+  const retryCount = cfg.__retryCount || 0;
+  if (retryCount >= 2) return false;
+
+  const method = (cfg.method || 'get').toLowerCase();
+  const url = cfg.url || '';
+  const isSafeEndpoint =
+    method === 'get' ||
+    url.includes('/auth/login') ||
+    url.includes('/auth/demo-accounts') ||
+    url.includes('/health');
+
+  if (!isSafeEndpoint) return false;
+
+  const status = err.response?.status;
+  return RETRYABLE_STATUSES.has(status) || err.code === 'ECONNABORTED' || !err.response;
+}
+
 api.interceptors.response.use(
   (res) => res,
-  (err) => {
+  async (err) => {
+    if (isColdStartRetryable(err)) {
+      err.config.__retryCount = (err.config.__retryCount || 0) + 1;
+      await new Promise((resolve) => setTimeout(resolve, 2000));
+      return api.request(err.config);
+    }
     if (err.response?.status === 401 && !err.config?.url?.includes('/auth/login')) {
       localStorage.removeItem('meditrack_token');
       localStorage.removeItem('meditrack_user');
@@ -25,6 +52,10 @@ api.interceptors.response.use(
     return Promise.reject(err);
   }
 );
+
+export const healthApi = {
+  check: () => api.get('/health'),
+};
 
 export const authApi = {
   register: (data) => api.post('/auth/register', data),
