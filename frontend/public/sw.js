@@ -23,8 +23,8 @@ self.addEventListener('fetch', (event) => {
   const req = event.request;
   const url = new URL(req.url);
 
-  // Never intercept or cache API calls or non-GET requests (protects PHI)
-  if (req.method !== 'GET' || url.pathname.startsWith('/api/')) {
+  // Never intercept or cache API calls, cross-origin requests, or non-GET requests (protects PHI)
+  if (req.method !== 'GET' || url.origin !== self.location.origin || url.pathname.startsWith('/api/')) {
     return;
   }
 
